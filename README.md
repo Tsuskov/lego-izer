@@ -3,6 +3,12 @@
 Wandelt ein 3D-Modell (STL oder OBJ) in eine baubare Lego-Version um:
 Teileliste plus Layer-für-Layer-Bauanleitung als SVG. Zero dependencies.
 
+![Bauanleitung: Wasserball, Schicht 12 von 24 — hohl, mit Stützpfeilern](assets/beachball_layer_12.png)
+
+*Eine Anleitungsseite aus `examples/beachball.obj` (`--hollow`): 2 Noppen
+dicke Schale in den Modellfarben, innen 2x2-Stützpfeiler, die Vorschicht
+grau hinterlegt.*
+
 ```
 cargo run --release -- examples/sphere.stl --height 24 [--hollow] [--out DIR]
 cargo run --release -- examples/beachball.obj --height 24 --hollow
