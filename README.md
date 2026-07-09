@@ -3,6 +3,11 @@
 Wandelt ein 3D-Modell (STL oder OBJ) in eine baubare Lego-Version um:
 Teileliste plus Layer-für-Layer-Bauanleitung als SVG. Zero dependencies.
 
+**Browser-Version: https://tsuskov.github.io/lego-izer/** — Modell
+reinziehen, 3D-Vorschau mit Baufortschritt-Regler, läuft komplett lokal
+(Rust → wasm, handgeschriebene ABI ohne wasm-bindgen, WebGL ohne
+Bibliotheken).
+
 ![Bauanleitung: Wasserball, Schicht 12 von 24 — hohl, mit Stützpfeilern](assets/beachball_layer_12.png)
 
 *Eine Anleitungsseite aus `examples/beachball.obj` (`--hollow`): 2 Noppen
@@ -42,7 +47,8 @@ Beide Formate werden mit z als Hochachse interpretiert.
    bevorzugte Orientierung pro Schicht.
 4. **SVG-Anleitung** (`svg.rs`) — echte Steinfarben bei farbigen Modellen,
    sonst Farbcodierung nach Steingröße; Noppen als Kreise.
-
-## Ideen für später
-
-- wasm-Build mit 3D-Vorschau im Browser
+5. **Browser** (`src/wasm.rs`, `web/`) — dieselbe Pipeline als wasm mit
+   C-ABI (Layout in `wasm.rs` dokumentiert); `web/gl.js` rendert die
+   Steine als Boxen mit Noppen in WebGL. Bauen: `scripts/build-web.sh`,
+   Smoke-Test: `node scripts/smoke-wasm.mjs`, Deploy auf gh-pages:
+   `scripts/deploy.sh`.

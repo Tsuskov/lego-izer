@@ -1,9 +1,4 @@
-mod brick;
-mod obj;
-mod palette;
-mod stl;
-mod svg;
-mod voxel;
+use lego_izer::{brick, obj, palette, stl, svg, voxel};
 
 use std::collections::BTreeMap;
 use std::fs;

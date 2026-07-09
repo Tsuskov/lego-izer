@@ -41,6 +41,14 @@ pub fn name(idx: u8) -> &'static str {
     COLORS[idx as usize].0
 }
 
+pub fn rgb(idx: u8) -> [u8; 3] {
+    COLORS[idx as usize].1
+}
+
+pub fn len() -> usize {
+    COLORS.len()
+}
+
 pub fn hex(idx: u8) -> String {
     let c = COLORS[idx as usize].1;
     format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2])

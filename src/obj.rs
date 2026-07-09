@@ -8,13 +8,29 @@ fn invalid(msg: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg)
 }
 
-/// Load a Wavefront OBJ; face colors come from the diffuse color (Kd) of the
-/// material active at the face (mtllib/usemtl). Textures are ignored.
+/// Load a Wavefront OBJ from disk, resolving mtllib references next to the
+/// file. Face colors come from the diffuse color (Kd) of the material active
+/// at the face (usemtl). Textures are ignored.
 pub fn load(path: &str) -> io::Result<Vec<Triangle>> {
     let text = fs::read_to_string(path)?;
     let dir = Path::new(path).parent().unwrap_or(Path::new(".")).to_path_buf();
-
     let mut mats: HashMap<String, [f32; 3]> = HashMap::new();
+    for line in text.lines() {
+        let mut tok = line.split_whitespace();
+        if tok.next() == Some("mtllib") {
+            for name in tok {
+                if let Ok(t) = fs::read_to_string(dir.join(name)) {
+                    parse_mtl(&t, &mut mats);
+                }
+            }
+        }
+    }
+    parse(&text, &mats)
+}
+
+/// Parse OBJ text with already-loaded materials (the browser build has no
+/// filesystem, so mtllib lines are ignored here).
+pub fn parse(text: &str, mats: &HashMap<String, [f32; 3]>) -> io::Result<Vec<Triangle>> {
     let mut verts: Vec<[f32; 3]> = Vec::new();
     let mut tris: Vec<Triangle> = Vec::new();
     let mut current: Option<[f32; 3]> = None;
@@ -31,13 +47,6 @@ pub fn load(path: &str) -> io::Result<Vec<Triangle>> {
                         .ok_or_else(|| invalid("bad vertex"))?;
                 }
                 verts.push(v);
-            }
-            Some("mtllib") => {
-                for name in tok {
-                    if let Ok(t) = fs::read_to_string(dir.join(name)) {
-                        parse_mtl(&t, &mut mats);
-                    }
-                }
             }
             Some("usemtl") => current = tok.next().and_then(|n| mats.get(n).copied()),
             Some("f") => {
@@ -67,7 +76,7 @@ pub fn load(path: &str) -> io::Result<Vec<Triangle>> {
     Ok(tris)
 }
 
-fn parse_mtl(text: &str, mats: &mut HashMap<String, [f32; 3]>) {
+pub fn parse_mtl(text: &str, mats: &mut HashMap<String, [f32; 3]>) {
     let mut current: Option<String> = None;
     for line in text.lines() {
         let mut tok = line.split_whitespace();

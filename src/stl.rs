@@ -8,11 +8,14 @@ pub struct Triangle {
 }
 
 pub fn load(path: &str) -> io::Result<Vec<Triangle>> {
-    let data = fs::read(path)?;
-    if is_binary(&data) {
-        parse_binary(&data)
+    parse(&fs::read(path)?)
+}
+
+pub fn parse(data: &[u8]) -> io::Result<Vec<Triangle>> {
+    if is_binary(data) {
+        parse_binary(data)
     } else {
-        parse_ascii(&data)
+        parse_ascii(data)
     }
 }
 
