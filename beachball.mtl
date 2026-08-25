@@ -1,0 +1,8 @@
+newmtl seg0
+Kd 0.769 0.157 0.110
+newmtl seg1
+Kd 0.957 0.957 0.957
+newmtl seg2
+Kd 0.118 0.353 0.659
+newmtl seg3
+Kd 0.961 0.804 0.184
